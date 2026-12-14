@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "npm --prefix SWE_Coffee ci",
-  "buildCommand": "npm --prefix SWE_Coffee run build",
-  "outputDirectory": "SWE_Coffee/dist"
+  "installCommand": "if [ -f SWE_Coffee/package-lock.json ]; then cd SWE_Coffee; fi && npm ci --include=dev",
+  "buildCommand": "if [ -f SWE_Coffee/package.json ]; then cd SWE_Coffee && npm run build -- --outDir ../dist; else npm run build; fi",
+  "outputDirectory": "dist"
 }

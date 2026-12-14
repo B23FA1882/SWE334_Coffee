@@ -35,7 +35,7 @@ npm run dev
 ## Vercel дээр нийтлэх
 
 1. [GitHub репог Vercel-д импортлох](https://vercel.com/new/import?s=https%3A%2F%2Fgithub.com%2FB23FA1882%2FSWE334_Coffee) холбоосоор орж GitHub-аар нэвтэрнэ. Шаардлагатай бол уг репод Vercel-ийн хандалтыг зөвшөөрнө.
-2. **Root Directory**-г `./` хэвээр үлдээгээд **Deploy** дарна. Үндсэн хавтасны `vercel.json` нь командаа `SWE_Coffee` дотор ажиллуулж, `SWE_Coffee/dist` хавтсыг нийтэлнэ. Өмнө нь Vercel дээр `SWE_Coffee`-г Root Directory болгосон бол Vite-ийн үндсэн тохиргоогоор мөн ажиллана.
+2. **Root Directory**-г `SWE_Coffee`, **Application Preset**-ийг `Vite` болгоод **Deploy** дарна. **Build and Output Settings** дотор гараар оруулсан командууд байвал Override-ийг унтраана. `SWE_Coffee` дотроос ажиллуулахад суулгах команд `npm ci`, build команд `npm run build`, гаралтын хавтас `dist` байна. Хэрэв Root Directory нь `./` бол үндсэн `vercel.json` файлын командууд мөн `dist` хавтас руу build хийнэ.
 3. **Visit** дарж нийтэд нээлттэй URL-ийг нууц цонхонд шалгана. Кофены хэсэгт “Нэр, мессеж бүх зочинд харагдана” гэж бичсэн, самбар алдаагүй ачаалагдсан эсэхийг харна. Хандив нэмбэл өөр хөтчөөс хуудсыг дахин ачаалж шалгаарай. Туршилтын бичлэг ч нийтэд харагдана.
 
 ## Supabase хамтын самбар
