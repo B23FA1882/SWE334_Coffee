@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="mn" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c0c0d" />
+    <script>
+      // Set the saved palette before the first paint.
+      try {
+        if (localStorage.getItem('swe334:theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+        }
+      } catch { /* Storage may be blocked in private browsing. */ }
+    </script>
+    <meta name="description" content="SWE334 хичээлээр веб хөгжүүлж сурсан аялал, алдаа, кодын жишээ, кофены самбар." />
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    <title>Миний кодын аялал • SWE334</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
