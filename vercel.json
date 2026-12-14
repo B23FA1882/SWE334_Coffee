@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm --prefix SWE_Coffee ci",
+  "buildCommand": "npm --prefix SWE_Coffee run build",
+  "outputDirectory": "SWE_Coffee/dist"
+}

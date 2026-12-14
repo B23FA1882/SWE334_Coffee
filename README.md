@@ -8,4 +8,4 @@ npm ci
 npm run dev
 ```
 
-Vercel-ийн **Root Directory** нь `SWE_Coffee`. [Ажиллуулах, нийтлэх, Supabase холбох заавар](SWE_Coffee/README.md).
+[Vercel-д импортлох](https://vercel.com/new/import?s=https%3A%2F%2Fgithub.com%2FB23FA1882%2FSWE334_Coffee) үед **Root Directory**-г `./` хэвээр үлдээнэ. `vercel.json` нь суулгах, build хийх командуудыг заана. Production хувилбар Supabase ашиглана. [Ажиллуулах, нийтлэх, Supabase холбох заавар](SWE_Coffee/README.md).
