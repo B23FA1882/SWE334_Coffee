@@ -10,33 +10,40 @@ export default function CoffeeBoard() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(true)
   const [hasBoard, setHasBoard] = useState(false)
+  const [usingShared, setUsingShared] = useState(shared)
   const total = supporters.reduce((sum, entry) => sum + entry.cups, 0)
 
   useEffect(() => {
     let active = true
     async function load() {
       try {
-        const data = shared ? await loadShared() : readBoard(localStorage)
+        const data = usingShared ? await loadShared() : readBoard(localStorage)
         if (active) {
           setSupporters(data)
           setHasBoard(true)
         }
       } catch {
-        if (active) setError('Самбарыг уншиж чадсангүй. Хадгалалтын тохиргоогоо шалгаад хуудсаа дахин ачаална уу.')
-      } finally {
-        if (active) setBusy(false)
+        if (!active) return
+        if (usingShared) {
+          // Switch only before accepting input. Never sync private entries to the public board.
+          setUsingShared(false)
+          return
+        }
+        setHasBoard(false)
+        setError('Самбарыг уншиж чадсангүй. Хадгалалтын тохиргоогоо шалгаад хуудсаа дахин ачаална уу.')
       }
+      if (active) setBusy(false)
     }
     load()
     function onStorage(event) {
       if (event.key === storageKey || event.key === null) load()
     }
-    if (!shared) window.addEventListener('storage', onStorage)
+    if (!usingShared) window.addEventListener('storage', onStorage)
     return () => {
       active = false
       window.removeEventListener('storage', onStorage)
     }
-  }, [])
+  }, [usingShared])
 
   async function submit(event) {
     event.preventDefault()
@@ -54,7 +61,7 @@ export default function CoffeeBoard() {
     setBusy(true)
     const entry = { name, message, cups }
     try {
-      if (shared) {
+      if (usingShared) {
         await appendShared(entry)
         setSupporters(previous => [entry, ...previous])
       } else {
@@ -93,7 +100,11 @@ export default function CoffeeBoard() {
               <Heart size={19}/> Хандивлах · {price(cups)}
             </button>
           </fieldset>
-          <p className="hint">Бодит төлбөр авахгүй. {shared ? 'Нэр, мессеж бүх зочинд харагдана.' : 'Мэдээлэл зөвхөн энэ хөтөч дээр хадгалагдана.'}</p>
+          <p className="hint" aria-live="polite">
+            Бодит төлбөр авахгүй.{' '}
+            {shared && !usingShared && 'Хамтын самбарт холбогдож чадсангүй. '}
+            {usingShared ? 'Нэр, мессеж бүх зочинд харагдана.' : 'Мэдээлэл зөвхөн энэ хөтөч дээр хадгалагдана.'}
+          </p>
           <p role="status" className="thanks">{thanks && <><CheckCircle size={19}/>{thanks}</>}</p>
           {error && <p role="alert">{error}</p>}
         </form>

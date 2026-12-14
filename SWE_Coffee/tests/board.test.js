@@ -43,3 +43,21 @@ test('invalid stored data is not silently overwritten', () => {
     assert.equal(storage.getItem(storageKey), raw)
   }
 })
+
+test('a failed public write rejects without pretending a donation was saved', async t => {
+  const { appendShared } = await import('../src/board.js')
+  const send = t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 403 }))
+  await assert.rejects(appendShared(gift), /HTTP 403/)
+  assert.equal(send.mock.callCount(), 1)
+})
+
+test('the shared board reads more than one page and rejects invalid responses', async t => {
+  const { loadShared } = await import('../src/board.js')
+  const first = Array.from({ length: 500 }, (_, i) => ({ ...gift, id: 501 - i }))
+  const responses = [first, [{ ...gift, id: 1 }], {}]
+  const get = t.mock.method(globalThis, 'fetch', async () => Response.json(responses.shift()))
+  const entries = await loadShared()
+  assert.equal(entries.length, 501)
+  assert.match(get.mock.calls[1].arguments[0], /id=lt\.2$/)
+  await assert.rejects(loadShared(), /Invalid board response/)
+})

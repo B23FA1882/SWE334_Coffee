@@ -30,6 +30,7 @@ export const shared = Boolean(url && apiKey)
 async function request(query, options = {}) {
   const response = await fetch(url + '/rest/v1/supporters' + query, {
     headers: { apikey: apiKey, 'Content-Type': 'application/json' },
+    signal: AbortSignal.timeout(12000),
     ...options,
   })
   if (!response.ok) throw Error('HTTP ' + response.status)
@@ -43,7 +44,7 @@ export async function loadShared() {
   while (true) {
     const response = await request('?select=id,name,cups,message&order=id.desc&limit=500' + cursor)
     const page = await response.json()
-    if (page.length === 0) return entries
+    if (!Array.isArray(page)) throw Error('Invalid board response')
     entries.push(...page)
     if (page.length < 500) return entries
     cursor = '&id=lt.' + page.at(-1).id
