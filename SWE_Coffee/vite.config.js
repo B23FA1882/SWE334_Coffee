@@ -4,6 +4,12 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // Expose only a boolean. The sandbox credentials stay in the Vercel function.
+  define: {
+    'import.meta.env.QPAY_SANDBOX_ENABLED': JSON.stringify(Boolean(
+      process.env.QPAY_CLIENT_ID && process.env.QPAY_CLIENT_SECRET
+    )),
+  },
   build: {
     rolldownOptions: {
       output: {

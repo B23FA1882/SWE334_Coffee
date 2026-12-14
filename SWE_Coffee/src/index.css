@@ -336,3 +336,10 @@ pre, code { white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.65 var(
   :root { scroll-behavior: auto }
   *, *::before, *::after { transition: none !important; animation: none !important }
 }
+
+.sandbox-open { display: flex; margin: 16px auto 0 }
+.sandbox-dialog { width: min(92vw, 390px); margin: auto; color: inherit; text-align: center }
+.sandbox-dialog::backdrop { background: #09090bd9 }
+.sandbox-dialog .icon-btn { position: absolute; top: 10px; right: 10px }
+.sandbox-dialog img { display: block; max-width: 100%; height: auto; padding: 10px; margin: 18px auto; background: white; border-radius: 12px }
+.sandbox-dialog .primary { margin-top: 12px; width: 100% }

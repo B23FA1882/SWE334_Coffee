@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { CheckCircle, Coffee, Heart, Users } from 'lucide-react'
+import QPaySandbox from './QPaySandbox'
 import BuyMeCoffee from './ui/buyme-acoffee'
 import { amounts, appendLocal, appendShared, loadShared, price, readBoard, shared, storageKey } from '../board'
 
@@ -107,6 +108,7 @@ export default function CoffeeBoard() {
           </p>
           <p role="status" className="thanks">{thanks && <><CheckCircle size={19}/>{thanks}</>}</p>
           {error && <p role="alert">{error}</p>}
+          {import.meta.env.QPAY_SANDBOX_ENABLED && <QPaySandbox key={cups} cups={cups}/>}
         </form>
       </div>
       <div className="board panel">
